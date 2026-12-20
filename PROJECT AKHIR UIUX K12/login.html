@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="FRONTEND/assets/css/output.css" />  
+  <title>Login User — NF AutoCare</title>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 flex items-center justify-center p-4">
+
+  <div class="max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-12">
+    <!-- Left Visual Panel -->
+    <div class="md:col-span-5 bg-slate-900 text-white p-7 sm:p-8 flex flex-col justify-between">
+      <div class="space-y-4">
+        <a href="index.html" class="inline-flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-orange-500 text-white font-extrabold flex items-center justify-center">NF</div>
+          <span class="font-extrabold text-lg">NF AutoCare</span>
+        </a>
+        <h1 class="text-2xl font-extrabold leading-snug pt-2">Portal Akses Sistem Informasi Bengkel</h1>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Masuk sebagai <strong>User</strong> untuk memantau antrian kendaraan.
+        </p>
+      </div>
+
+      <!-- Quick Demo Credentials -->
+      <div class="mt-8 bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-2.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-orange-400">Login dengan menggunakan username ini</div>
+        <button type="button" data-demo-email="budi@gmail.com" data-demo-pass="user123" class="w-full text-left px-3 py-2 rounded-xl bg-slate-700/70 hover:bg-orange-500 transition text-xs cursor-pointer">
+          <div class="font-bold text-white">3. User</div>
+          <div class="text-slate-300">budi@gmail.com • user123</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Auth Form -->
+    <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-6">
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+            <button id="tab-login" type="button" class="px-4 py-2 rounded-lg bg-white shadow-sm text-sm font-bold text-slate-900 cursor-pointer">Masuk</button>
+            <button id="tab-register" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-500 hover:text-slate-800 cursor-pointer">Daftar Pelanggan</button>
+          </div>
+          <a href="index.html" class="text-xs font-semibold text-slate-500 hover:text-orange-600">← Kembali ke Beranda</a>
+        </div>
+
+        <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-sm font-medium"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
+            <input id="login-email" type="email" required placeholder="budi@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+            <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-blue-700 text-white font-bold text-sm transition cursor-pointer">
+            Masuk ke Sistem
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden space-y-4">
+          <div>
+            <label for="reg-nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+            <input id="reg-nama" type="text" required placeholder="Nama Anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label for="reg-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
+            <input id="reg-email" type="email" required placeholder="email@contoh.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label for="reg-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+            <input id="reg-password" type="password" required minlength="4" placeholder="Minimal 4 karakter" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition cursor-pointer">
+            Daftar &amp; Masuk
+          </button>
+        </form>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+        <span>Kelompok 12 • Bengkel Kendaraan</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="FRONTEND/assets/js/store.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const store = window.NFStore;
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const authAlert = document.getElementById('auth-alert');
+
+      function showAlert(msg, isError) {
+        authAlert.textContent = msg;
+        authAlert.className = isError
+          ? 'mb-4 p-3 rounded-xl text-sm font-medium bg-rose-50 border border-rose-200 text-rose-700'
+          : 'mb-4 p-3 rounded-xl text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-700';
+      }
+
+      if (!store || typeof store.login !== 'function' || typeof store.registerUser !== 'function') {
+        showAlert('Fitur autentikasi gagal dimuat. Periksa koneksi file JavaScript lalu muat ulang halaman.', true);
+        return;
+      }
+
+      tabLogin.addEventListener('click', () => {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        tabLogin.className = 'px-4 py-2 rounded-lg bg-white shadow-sm text-sm font-bold text-slate-900 cursor-pointer';
+        tabRegister.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-500 hover:text-slate-800 cursor-pointer';
+        authAlert.className = 'hidden';
+      });
+
+      tabRegister.addEventListener('click', () => {
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        tabRegister.className = 'px-4 py-2 rounded-lg bg-white shadow-sm text-sm font-bold text-slate-900 cursor-pointer';
+        tabLogin.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-500 hover:text-slate-800 cursor-pointer';
+        authAlert.className = 'hidden';
+      });
+
+      function redirectAfterLogin(session) {
+        if (session.role === 'Admin' || session.role === 'Mekanik') {
+          window.location.href = 'BACKEND/admin/index.html';
+        } else {
+          window.location.href = 'index.html#cek-status';
+        }
+      }
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value;
+        const pass = document.getElementById('login-password').value;
+        const session = store.login(email, pass);
+        if (!session) {
+          showAlert('Email atau password salah. Gunakan tombol akun demo di samping untuk uji cepat.', true);
+          return;
+        }
+        showAlert(`Login berhasil sebagai ${session.nama} (${session.role}). Mengalihkan...`, false);
+        setTimeout(() => redirectAfterLogin(session), 450);
+      });
+
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = store.registerUser({
+          nama: document.getElementById('reg-nama').value,
+          email: document.getElementById('reg-email').value,
+          password: document.getElementById('reg-password').value
+        });
+        if (!res.ok) {
+          showAlert(res.message, true);
+          return;
+        }
+        showAlert('Pendaftaran berhasil! Mengalihkan ke halaman utama...', false);
+        setTimeout(() => redirectAfterLogin(res.session), 450);
+      });
+
+      document.querySelectorAll('[data-demo-email]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const email = btn.getAttribute('data-demo-email');
+          const pass = btn.getAttribute('data-demo-pass');
+          document.getElementById('login-email').value = email;
+          document.getElementById('login-password').value = pass;
+          tabLogin.click();
+          const session = store.login(email, pass);
+          if (session) {
+            showAlert(`Masuk sebagai ${session.nama} (${session.role})...`, false);
+            setTimeout(() => redirectAfterLogin(session), 350);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

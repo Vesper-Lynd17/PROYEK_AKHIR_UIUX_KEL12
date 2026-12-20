@@ -1,0 +1,51 @@
+/* NF AutoCare - AdminLTE Backend Custom Styles */
+body {
+  font-family: Arial, sans-serif;
+}
+
+.nav-sidebar .nav-link.active {
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+}
+
+.badge-status {
+  font-size: 0.78rem;
+  padding: 0.35em 0.65em;
+}
+
+.section-view {
+  display: none;
+}
+
+.section-view.active {
+  display: block;
+}
+
+.brand-badge {
+  width: 33px;
+  height: 33px;
+}
+
+.avatar-badge {
+  width: 36px;
+  height: 36px;
+}
+
+.chart-container {
+  position: relative;
+  height: 240px;
+}
+
+.col-action-sm {
+  width: 120px;
+}
+
+.col-action-md {
+  width: 155px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

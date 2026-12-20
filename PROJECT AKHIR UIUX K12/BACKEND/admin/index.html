@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend AdminLTE — NF AutoCare (Kelompok 12)</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Bootstrap 4 & AdminLTE 3.2 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+  <div class="wrapper">
+
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light no-print">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ml-auto align-items-center">
+        <li class="nav-item mr-2">
+          <button id="btn-reset-demo" type="button" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-rotate-left mr-1"></i> Reset Data Demo
+          </button>
+        </li>
+        <li class="nav-item mr-2">
+          <span id="admin-user-badge" class="badge badge-info p-2">Admin Bengkel NF</span>
+        </li>
+        <li class="nav-item">
+          <button id="btn-admin-logout" type="button" class="btn btn-danger btn-sm">
+            <i class="fas fa-sign-out-alt mr-1"></i> Keluar
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Sidebar Container -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4 no-print">
+      <a href="#dashboard" class="brand-link" data-nav="dashboard">
+        <span
+          class="brand-image img-circle elevation-3 bg-warning text-dark font-weight-bold d-inline-flex align-items-center justify-content-center brand-badge">NF</span>
+        <span class="brand-text font-weight-bold">NF AutoCare Admin</span>
+      </a>
+
+      <div class="sidebar">
+        <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
+          <div class="image">
+            <div
+              class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white font-weight-bold avatar-badge">
+              <i class="fas fa-user-cog"></i>
+            </div>
+          </div>
+          <div class="info">
+            <a href="#" id="sidebar-user-name" class="d-block">Admin Bengkel NF</a>
+            <small id="sidebar-user-role" class="text-warning">Administrator</small>
+          </div>
+        </div>
+
+        <nav class="mt-2">
+          <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
+            <li class="nav-header">RINGKASAN</li>
+            <li class="nav-item">
+              <a href="#dashboard" class="nav-link active" data-nav="dashboard">
+                <i class="nav-icon fas fa-tachometer-alt"></i>
+                <p>Dashboard Bengkel</p>
+              </a>
+            </li>
+
+            <li class="nav-header">MANAJEMEN DATA (CRUD)</li>
+            <li class="nav-item">
+              <a href="#servis" class="nav-link" data-nav="servis">
+                <i class="nav-icon fas fa-wrench"></i>
+                <p>Booking &amp; Servis <span id="badge-count-servis" class="right badge badge-warning">0</span></p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#pelanggan" class="nav-link" data-nav="pelanggan">
+                <i class="nav-icon fas fa-users"></i>
+                <p>Pelanggan &amp; Kendaraan <span id="badge-count-pelanggan" class="right badge badge-info">0</span>
+                </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#sparepart" class="nav-link" data-nav="sparepart">
+                <i class="nav-icon fas fa-cogs"></i>
+                <p>Sparepart &amp; Stok <span id="badge-count-sparepart" class="right badge badge-success">0</span></p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#layanan" class="nav-link" data-nav="layanan">
+                <i class="nav-icon fas fa-list-check"></i>
+                <p>Paket Layanan &amp; Mekanik</p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper">
+      <section class="content-header no-print">
+        <div class="container-fluid">
+          <div class="row mb-2 align-items-center">
+            <div class="col-sm-6">
+              <h1 id="page-title" class="m-0 font-weight-bold">Dashboard Bengkel</h1>
+            </div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item"><a href="../../index.html">NF AutoCare</a></li>
+                <li id="breadcrumb-current" class="breadcrumb-item active">Dashboard</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="container-fluid">
+
+          <!-- VIEW 1: DASHBOARD -->
+          <div id="view-dashboard" class="section-view active">
+            <div class="row">
+              <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                  <div class="inner">
+                    <h3 id="kpi-total-servis">0</h3>
+                    <p>Total Order Servis</p>
+                  </div>
+                  <div class="icon"><i class="fas fa-clipboard-list"></i></div>
+                  <a href="#servis" class="small-box-footer" data-nav="servis">Kelola Servis <i
+                      class="fas fa-arrow-circle-right"></i></a>
+                </div>
+              </div>
+              <div class="col-lg-3 col-6">
+                <div class="small-box bg-warning">
+                  <div class="inner">
+                    <h3 id="kpi-proses">0</h3>
+                    <p>Menunggu / Dikerjakan</p>
+                  </div>
+                  <div class="icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                  <a href="#servis" class="small-box-footer" data-nav="servis">Lihat Antrian <i
+                      class="fas fa-arrow-circle-right"></i></a>
+                </div>
+              </div>
+              <div class="col-lg-3 col-6">
+                <div class="small-box bg-success">
+                  <div class="inner">
+                    <h3 id="kpi-omzet">Rp 0</h3>
+                    <p>Estimasi Pendapatan</p>
+                  </div>
+                  <div class="icon"><i class="fas fa-wallet"></i></div>
+                  <a href="#layanan" class="small-box-footer" data-nav="layanan">Lihat Paket Jasa <i
+                      class="fas fa-arrow-circle-right"></i></a>
+                </div>
+              </div>
+              <div class="col-lg-3 col-6">
+                <div class="small-box bg-danger">
+                  <div class="inner">
+                    <h3 id="kpi-low-stock">0</h3>
+                    <p>Sparepart Stok Menipis</p>
+                  </div>
+                  <div class="icon"><i class="fas fa-triangle-exclamation"></i></div>
+                  <a href="#sparepart" class="small-box-footer" data-nav="sparepart">Cek Gudang <i
+                      class="fas fa-arrow-circle-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-lg-5">
+                <div class="card card-primary card-outline">
+                  <div class="card-header">
+                    <h3 class="card-title font-weight-bold"><i class="fas fa-chart-pie mr-1"></i> Distribusi Status
+                      Servis</h3>
+                  </div>
+                  <div class="card-body">
+                    <div class="chart-container">
+                      <canvas id="status-chart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="card card-dark card-outline">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title font-weight-bold"><i class="fas fa-clock mr-1"></i> Antrian Servis Terbaru
+                    </h3>
+                    <button type="button" class="btn btn-primary btn-xs ml-auto" data-action="open-modal"
+                      data-entity="servis">+ Tambah Order</button>
+                  </div>
+                  <div class="card-body p-0 table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                      <thead>
+                        <tr>
+                          <th>Kode</th>
+                          <th>Pelanggan &amp; Nopol</th>
+                          <th>Layanan</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dashboard-recent-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 2: CRUD 1 - BOOKING & SERVIS -->
+          <div id="view-servis" class="section-view">
+            <div class="card card-primary card-outline">
+              <div class="card-header">
+                <div class="row align-items-center">
+                  <div class="col-md-5 mb-2 mb-md-0">
+                    <button type="button" class="btn btn-primary btn-sm" data-action="open-modal" data-entity="servis">
+                      <i class="fas fa-plus mr-1"></i> Tambah Servis / Booking
+                    </button>
+                  </div>
+                  <div class="col-md-3 mb-2 mb-md-0">
+                    <select id="filter-servis-status" class="form-control form-control-sm">
+                      <option value="Semua">Semua Status</option>
+                      <option value="Menunggu">Menunggu</option>
+                      <option value="Dikerjakan">Dikerjakan</option>
+                      <option value="Selesai">Selesai</option>
+                      <option value="Diambil">Diambil</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="input-group input-group-sm">
+                      <input id="search-servis" type="text" class="form-control"
+                        placeholder="Cari kode, pelanggan, nopol, layanan..." />
+                      <div class="input-group-append">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover table-bordered text-nowrap mb-0">
+                  <thead class="thead-light">
+                    <tr>
+                      <th>Kode</th>
+                      <th>Pelanggan</th>
+                      <th>Kendaraan / NoPol</th>
+                      <th>Paket Layanan</th>
+                      <th>Mekanik</th>
+                      <th>Jadwal</th>
+                      <th>Biaya</th>
+                      <th>Status</th>
+                      <th class="col-action-md">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-servis"></tbody>
+                </table>
+              </div>
+              <div class="card-footer text-muted small" id="footer-servis">Menampilkan 0 data</div>
+            </div>
+          </div>
+
+          <!-- VIEW 3: CRUD 2 - PELANGGAN & KENDARAAN -->
+          <div id="view-pelanggan" class="section-view">
+            <div class="card card-info card-outline">
+              <div class="card-header">
+                <div class="row align-items-center">
+                  <div class="col-md-5 mb-2 mb-md-0">
+                    <button type="button" class="btn btn-info btn-sm" data-action="open-modal" data-entity="pelanggan">
+                      <i class="fas fa-user-plus mr-1"></i> Tambah Pelanggan
+                    </button>
+                  </div>
+                  <div class="col-md-3 mb-2 mb-md-0">
+                    <select id="filter-pelanggan-jenis" class="form-control form-control-sm">
+                      <option value="Semua">Semua Kendaraan</option>
+                      <option value="Mobil">Mobil</option>
+                      <option value="Motor">Motor</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="input-group input-group-sm">
+                      <input id="search-pelanggan" type="text" class="form-control"
+                        placeholder="Cari nama, telepon, merk, nopol..." />
+                      <div class="input-group-append">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover table-bordered text-nowrap mb-0">
+                  <thead class="thead-light">
+                    <tr>
+                      <th>Kode</th>
+                      <th>Nama Pelanggan</th>
+                      <th>Telepon</th>
+                      <th>Jenis</th>
+                      <th>Merk &amp; Model</th>
+                      <th>No. Polisi</th>
+                      <th>Tahun</th>
+                      <th class="col-action-sm">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-pelanggan"></tbody>
+                </table>
+              </div>
+              <div class="card-footer text-muted small" id="footer-pelanggan">Menampilkan 0 data</div>
+            </div>
+          </div>
+
+          <!-- VIEW 4: CRUD 3 - SPAREPART & STOK -->
+          <div id="view-sparepart" class="section-view">
+            <div class="card card-success card-outline">
+              <div class="card-header">
+                <div class="row align-items-center">
+                  <div class="col-md-5 mb-2 mb-md-0">
+                    <button type="button" class="btn btn-success btn-sm" data-action="open-modal"
+                      data-entity="sparepart">
+                      <i class="fas fa-plus mr-1"></i> Tambah Sparepart
+                    </button>
+                  </div>
+                  <div class="col-md-3 mb-2 mb-md-0">
+                    <select id="filter-sparepart-kategori" class="form-control form-control-sm">
+                      <option value="Semua">Semua Kategori</option>
+                      <option value="Oli & Pelumas">Oli &amp; Pelumas</option>
+                      <option value="Filter">Filter</option>
+                      <option value="Sistem Rem">Sistem Rem</option>
+                      <option value="Pengapian">Pengapian</option>
+                      <option value="Aki & Kelistrikan">Aki &amp; Kelistrikan</option>
+                      <option value="Transmisi Motor">Transmisi Motor</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="input-group input-group-sm">
+                      <input id="search-sparepart" type="text" class="form-control"
+                        placeholder="Cari kode atau nama sparepart..." />
+                      <div class="input-group-append">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover table-bordered text-nowrap mb-0">
+                  <thead class="thead-light">
+                    <tr>
+                      <th>Kode Part</th>
+                      <th>Nama Sparepart</th>
+                      <th>Kategori</th>
+                      <th>Stok</th>
+                      <th>Harga Satuan</th>
+                      <th>Status Gudang</th>
+                      <th class="col-action-sm">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-sparepart"></tbody>
+                </table>
+              </div>
+              <div class="card-footer text-muted small" id="footer-sparepart">Menampilkan 0 data</div>
+            </div>
+          </div>
+
+          <!-- VIEW 5: CRUD 4 - PAKET LAYANAN & MEKANIK -->
+          <div id="view-layanan" class="section-view">
+            <div class="card card-warning card-outline">
+              <div class="card-header">
+                <div class="row align-items-center">
+                  <div class="col-md-6 mb-2 mb-md-0">
+                    <button type="button" class="btn btn-warning btn-sm font-weight-bold" data-action="open-modal"
+                      data-entity="layanan">
+                      <i class="fas fa-plus mr-1"></i> Tambah Paket Layanan
+                    </button>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="input-group input-group-sm">
+                      <input id="search-layanan" type="text" class="form-control"
+                        placeholder="Cari paket layanan bengkel..." />
+                      <div class="input-group-append">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover table-bordered text-nowrap mb-0">
+                  <thead class="thead-light">
+                    <tr>
+                      <th>Kode</th>
+                      <th>Nama Paket Layanan</th>
+                      <th>Kategori</th>
+                      <th>Kendaraan</th>
+                      <th>Estimasi</th>
+                      <th>Tarif Jasa</th>
+                      <th class="col-action-sm">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-layanan"></tbody>
+                </table>
+              </div>
+              <div class="card-footer text-muted small" id="footer-layanan">Menampilkan 0 data</div>
+            </div>
+
+            <div class="card card-secondary card-outline">
+              <div class="card-header">
+                <div class="row align-items-center">
+                  <div class="col-md-6 mb-2 mb-md-0 d-flex align-items-center">
+                    <h3 class="card-title font-weight-bold mr-3"><i class="fas fa-id-badge mr-1"></i> Daftar Mekanik
+                      Bengkel</h3>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="open-modal"
+                      data-entity="mekanik">
+                      <i class="fas fa-user-plus mr-1"></i> Tambah Mekanik
+                    </button>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="input-group input-group-sm">
+                      <input id="search-mekanik" type="text" class="form-control"
+                        placeholder="Cari kode, nama, atau spesialisasi mekanik..." />
+                      <div class="input-group-append">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-striped table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Kode</th>
+                      <th>Nama Mekanik</th>
+                      <th>Spesialisasi</th>
+                      <th>No. Telepon</th>
+                      <th>Status Kerja</th>
+                      <th class="col-action-sm">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-mekanik"></tbody>
+                </table>
+              </div>
+              <div class="card-footer text-muted small" id="footer-mekanik">Menampilkan 0 data</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <footer class="main-footer no-print">
+      <strong>NF AutoCare — Kelompok 12</strong> (Sistem Informasi Manajemen Bengkel Kendaraan).
+      <div class="float-right d-none d-sm-inline-block"><b>AdminLTE 3</b> • STT Terpadu Nurul Fikri</div>
+    </footer>
+  </div>
+
+  <!-- MODAL CRUD SERVIS -->
+  <div class="modal fade" id="modalServis" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+      <form id="form-servis" class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="modalServisTitle">Tambah Order Servis</h5>
+          <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="srv-id" />
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <label>Nama Pelanggan *</label>
+              <input id="srv-pelanggan" type="text" class="form-control" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>No. Telepon / WA *</label>
+              <input id="srv-telepon" type="text" class="form-control" required />
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Jenis Kendaraan</label>
+              <select id="srv-jenis" class="form-control">
+                <option value="Mobil">Mobil</option>
+                <option value="Motor">Motor</option>
+              </select>
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Merk &amp; Tipe *</label>
+              <input id="srv-merk" type="text" class="form-control" required />
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Nomor Polisi *</label>
+              <input id="srv-nopol" type="text" class="form-control text-uppercase" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Paket Layanan *</label>
+              <select id="srv-layanan" class="form-control"></select>
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Mekanik Penanggung Jawab</label>
+              <select id="srv-mekanik" class="form-control"></select>
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Tanggal *</label>
+              <input id="srv-tanggal" type="date" class="form-control" required />
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Jam *</label>
+              <input id="srv-jam" type="text" class="form-control" value="09:00" required />
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Biaya (Rp) *</label>
+              <input id="srv-biaya" type="number" min="0" class="form-control" required />
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Status Pengerjaan</label>
+              <select id="srv-status" class="form-control">
+                <option value="Menunggu">Menunggu</option>
+                <option value="Dikerjakan">Dikerjakan</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Diambil">Diambil</option>
+              </select>
+            </div>
+            <div class="col-md-8 form-group">
+              <label>Keluhan / Catatan</label>
+              <input id="srv-keluhan" type="text" class="form-control" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL / INVOICE SERVIS -->
+  <div class="modal fade" id="modalInvoice" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white no-print">
+          <h5 class="modal-title"><i class="fas fa-receipt mr-1"></i> Struk / Detail Servis</h5>
+          <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+        </div>
+        <div class="modal-body" id="invoice-body"></div>
+        <div class="modal-footer no-print">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-primary" data-action="print-invoice"><i class="fas fa-print mr-1"></i>
+            Cetak Struk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CRUD PELANGGAN -->
+  <div class="modal fade" id="modalPelanggan" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <form id="form-pelanggan" class="modal-content">
+        <div class="modal-header bg-info text-white">
+          <h5 class="modal-title" id="modalPelangganTitle">Tambah Pelanggan</h5>
+          <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="plg-id" />
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input id="plg-nama" type="text" class="form-control" required />
+          </div>
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <label>No. Telepon *</label>
+              <input id="plg-telepon" type="text" class="form-control" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Email</label>
+              <input id="plg-email" type="email" class="form-control" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Alamat</label>
+            <input id="plg-alamat" type="text" class="form-control" />
+          </div>
+          <div class="row">
+            <div class="col-md-4 form-group">
+              <label>Jenis</label>
+              <select id="plg-jenis" class="form-control">
+                <option value="Mobil">Mobil</option>
+                <option value="Motor">Motor</option>
+              </select>
+            </div>
+            <div class="col-md-8 form-group">
+              <label>Merk &amp; Model *</label>
+              <input id="plg-merk" type="text" class="form-control" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Nomor Polisi *</label>
+              <input id="plg-nopol" type="text" class="form-control text-uppercase" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Tahun</label>
+              <input id="plg-tahun" type="text" class="form-control" value="2023" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-info">Simpan Pelanggan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CRUD SPAREPART -->
+  <div class="modal fade" id="modalSparepart" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <form id="form-sparepart" class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="modalSparepartTitle">Tambah Sparepart</h5>
+          <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="prt-id" />
+          <div class="row">
+            <div class="col-md-4 form-group">
+              <label>Kode Part *</label>
+              <input id="prt-kode" type="text" class="form-control" placeholder="SP-009" required />
+            </div>
+            <div class="col-md-8 form-group">
+              <label>Nama Sparepart *</label>
+              <input id="prt-nama" type="text" class="form-control" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Kategori</label>
+              <select id="prt-kategori" class="form-control">
+                <option value="Oli & Pelumas">Oli &amp; Pelumas</option>
+                <option value="Filter">Filter</option>
+                <option value="Sistem Rem">Sistem Rem</option>
+                <option value="Pengapian">Pengapian</option>
+                <option value="Aki & Kelistrikan">Aki &amp; Kelistrikan</option>
+                <option value="Transmisi Motor">Transmisi Motor</option>
+              </select>
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Harga Satuan (Rp) *</label>
+              <input id="prt-harga" type="number" min="0" class="form-control" required />
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Stok *</label>
+              <input id="prt-stok" type="number" min="0" class="form-control" required />
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Satuan</label>
+              <input id="prt-satuan" type="text" class="form-control" value="Pcs" required />
+            </div>
+            <div class="col-md-4 form-group">
+              <label>Min. Stok</label>
+              <input id="prt-minstok" type="number" min="0" class="form-control" value="5" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-success">Simpan Sparepart</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CRUD LAYANAN -->
+  <div class="modal fade" id="modalLayanan" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <form id="form-layanan" class="modal-content">
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title font-weight-bold" id="modalLayananTitle">Tambah Paket Layanan</h5>
+          <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="lyn-id" />
+          <div class="row">
+            <div class="col-md-4 form-group">
+              <label>Kode *</label>
+              <input id="lyn-kode" type="text" class="form-control" placeholder="SRV-007" required />
+            </div>
+            <div class="col-md-8 form-group">
+              <label>Nama Layanan *</label>
+              <input id="lyn-nama" type="text" class="form-control" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Kategori</label>
+              <input id="lyn-kategori" type="text" class="form-control" value="Servis Rutin" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Jenis Kendaraan</label>
+              <select id="lyn-jenis" class="form-control">
+                <option value="Mobil">Mobil</option>
+                <option value="Motor">Motor</option>
+              </select>
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Estimasi Pengerjaan</label>
+              <input id="lyn-estimasi" type="text" class="form-control" value="60 Menit" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Harga Jasa (Rp) *</label>
+              <input id="lyn-harga" type="number" min="0" class="form-control" required />
+            </div>
+            <div class="col-12 form-group">
+              <label>Deskripsi Singkat</label>
+              <textarea id="lyn-deskripsi" rows="2" class="form-control"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-warning font-weight-bold">Simpan Layanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CRUD MEKANIK -->
+  <div class="modal fade" id="modalMekanik" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <form id="form-mekanik" class="modal-content">
+        <div class="modal-header bg-secondary text-white">
+          <h5 class="modal-title" id="modalMekanikTitle">Tambah Mekanik</h5>
+          <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="mek-id" />
+          <div class="row">
+            <div class="col-md-4 form-group">
+              <label>Kode *</label>
+              <input id="mek-kode" type="text" class="form-control" placeholder="MEK-005" required />
+            </div>
+            <div class="col-md-8 form-group">
+              <label>Nama Mekanik *</label>
+              <input id="mek-nama" type="text" class="form-control" required />
+            </div>
+            <div class="col-md-12 form-group">
+              <label>Spesialisasi *</label>
+              <input id="mek-spesialisasi" type="text" class="form-control"
+                placeholder="Misal: Mesin &amp; Injeksi Mobil" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>No. Telepon *</label>
+              <input id="mek-telepon" type="text" class="form-control" required />
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Status Kerja</label>
+              <select id="mek-status" class="form-control">
+                <option value="Tersedia">Tersedia</option>
+                <option value="Sedang Servis">Sedang Servis</option>
+                <option value="Cuti">Cuti</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-secondary">Simpan Mekanik</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts: jQuery, Bootstrap 4, AdminLTE 3.2, Chart.js -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="../../FRONTEND/assets/js/store.js"></script>
+  <script src="js/store-fallback.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/servis.js"></script>
+  <script src="js/pelanggan.js"></script>
+  <script src="js/sparepart.js"></script>
+  <script src="js/layanan-mekanik.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
