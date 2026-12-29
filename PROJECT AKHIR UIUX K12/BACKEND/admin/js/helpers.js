@@ -1,12 +1,8 @@
-/**
- * NF AutoCare - Shared Backend Helpers & Namespace
- * Menyediakan utilitas DOM, tabel, filter, modal, dan badge status untuk seluruh modul admin.
- */
 (function (global) {
-  const Admin = (global.NFAdmin = global.NFAdmin || { modules: {} });
+  const Admin = (global.TGAdmin = global.TGAdmin || { modules: {} });
 
   function getStore() {
-    return global.NFStore || null;
+    return global.TGStore || null;
   }
 
   function esc(value) {
@@ -40,9 +36,7 @@
     }
   }
 
-  /**
-   * Merender badge status pengerjaan servis dengan warna AdminLTE.
-   */
+
   function statusBadge(status) {
     const map = {
       Menunggu: 'badge-warning',

@@ -1,9 +1,5 @@
-/**
- * NF AutoCare - Modul CRUD Sparepart & Stok Gudang
- * Mengelola inventaris suku cadang, indikator stok menipis, filter kategori, dan modal tambah/edit.
- */
 (function (global) {
-  const Admin = global.NFAdmin;
+  const Admin = global.TGAdmin;
   const H = Admin.helpers;
 
   function render() {

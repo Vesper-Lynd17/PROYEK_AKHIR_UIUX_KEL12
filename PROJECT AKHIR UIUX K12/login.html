@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="FRONTEND/assets/css/output.css" />  
-  <title>Login User — Twelve Garage</title>
+  <title>Login — Twelve Garage</title>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 flex items-center justify-center p-4">
 
@@ -26,15 +26,19 @@
         </a>
         <h1 class="text-2xl font-extrabold leading-snug pt-2">Portal Akses Sistem Informasi Bengkel</h1>
         <p class="text-slate-400 text-sm leading-relaxed">
-          Masuk sebagai <strong>User</strong> untuk memantau antrian kendaraan.
+          Masuk sebagai <strong>Admin</strong> untuk mengelola bengkel atau sebagai <strong>User</strong> untuk memantau antrian kendaraan.
         </p>
       </div>
 
       <!-- Quick Demo Credentials -->
       <div class="mt-8 bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-bold uppercase tracking-wider text-orange-400">Login dengan menggunakan username ini</div>
+        <button type="button" data-demo-email="admin@twelge.id" data-demo-pass="admin123" class="w-full text-left px-3 py-2 rounded-xl bg-slate-700/70 hover:bg-orange-500 transition text-xs cursor-pointer">
+          <div class="font-bold text-white">1. Admin</div>
+          <div class="text-slate-300">admin@twelge.id • admin123</div>
+        </button>
         <button type="button" data-demo-email="budi@gmail.com" data-demo-pass="user123" class="w-full text-left px-3 py-2 rounded-xl bg-slate-700/70 hover:bg-orange-500 transition text-xs cursor-pointer">
-          <div class="font-bold text-white">3. User</div>
+          <div class="font-bold text-white">2. User</div>
           <div class="text-slate-300">budi@gmail.com • user123</div>
         </button>
       </div>
@@ -95,9 +99,11 @@
   </div>
 
   <script src="FRONTEND/assets/js/store.js"></script>
+  <script src="BACKEND/admin/js/store-fallback.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const store = window.NFStore;
+      const customerStore = window.NFStore;
+      const adminStore = window.TGStore;
       const tabLogin = document.getElementById('tab-login');
       const tabRegister = document.getElementById('tab-register');
       const loginForm = document.getElementById('login-form');
@@ -111,7 +117,13 @@
           : 'mb-4 p-3 rounded-xl text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-700';
       }
 
-      if (!store || typeof store.login !== 'function' || typeof store.registerUser !== 'function') {
+      if (
+        !customerStore ||
+        typeof customerStore.login !== 'function' ||
+        typeof customerStore.registerUser !== 'function' ||
+        !adminStore ||
+        typeof adminStore.login !== 'function'
+      ) {
         showAlert('Fitur autentikasi gagal dimuat. Periksa koneksi file JavaScript lalu muat ulang halaman.', true);
         return;
       }
@@ -140,13 +152,28 @@
         }
       }
 
+      function login(email, password) {
+        const staffSession = adminStore.login(email, password);
+        if (staffSession && (staffSession.role === 'Admin' || staffSession.role === 'Mekanik')) {
+          return staffSession;
+        }
+        if (staffSession) adminStore.logout();
+
+        const customerSession = customerStore.login(email, password);
+        if (customerSession && (customerSession.role === 'Admin' || customerSession.role === 'Mekanik')) {
+          customerStore.logout();
+          return null;
+        }
+        return customerSession;
+      }
+
       loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const email = document.getElementById('login-email').value;
         const pass = document.getElementById('login-password').value;
-        const session = store.login(email, pass);
+        const session = login(email, pass);
         if (!session) {
-          showAlert('Email atau password salah. Gunakan tombol akun demo di samping untuk uji cepat.', true);
+          showAlert('Email atau password salah. Gunakan akun demo yang tersedia atau periksa kembali data login.', true);
           return;
         }
         showAlert(`Login berhasil sebagai ${session.nama} (${session.role}). Mengalihkan...`, false);
@@ -155,7 +182,7 @@
 
       registerForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const res = store.registerUser({
+        const res = customerStore.registerUser({
           nama: document.getElementById('reg-nama').value,
           email: document.getElementById('reg-email').value,
           password: document.getElementById('reg-password').value
@@ -175,7 +202,7 @@
           document.getElementById('login-email').value = email;
           document.getElementById('login-password').value = pass;
           tabLogin.click();
-          const session = store.login(email, pass);
+          const session = login(email, pass);
           if (session) {
             showAlert(`Masuk sebagai ${session.nama} (${session.role})...`, false);
             setTimeout(() => redirectAfterLogin(session), 350);

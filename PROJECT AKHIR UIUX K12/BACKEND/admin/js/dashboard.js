@@ -1,9 +1,5 @@
-/**
- * NF AutoCare - Modul Dashboard Bengkel
- * Merender KPI ringkasan, badge jumlah menu, tabel antrian terbaru, dan grafik Chart.js.
- */
 (function (global) {
-  const Admin = global.NFAdmin;
+  const Admin = global.TGAdmin;
   const H = Admin.helpers;
   let statusChartInstance = null;
 

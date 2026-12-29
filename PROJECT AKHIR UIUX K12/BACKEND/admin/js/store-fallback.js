@@ -1,18 +1,13 @@
-/**
- * NF AutoCare - Standalone Backend Store Fallback
- * Aktif otomatis hanya jika ../../FRONTEND/assets/js/store.js tidak tersedia,
- * sehingga panel BACKEND/admin tetap berjalan mandiri dengan skema localStorage yang sama.
- */
 (function (global) {
-  if (global.NFStore) return;
+  if (global.TGStore) return;
 
-  const STORAGE_KEY = 'nf_autocare_db_v1';
-  const SESSION_KEY = 'nf_autocare_session_v1';
+  const STORAGE_KEY = 'tg_twelge_db_v1';
+  const SESSION_KEY = 'tg_twelge_session_v1';
 
   const DEFAULT_DATA = {
     users: [
-      { id: 'USR-01', nama: 'Admin Bengkel NF', email: 'admin@nfautocare.id', password: 'admin123', role: 'Admin' },
-      { id: 'USR-02', nama: 'Rizky Pratama (Kepala Mekanik)', email: 'mekanik@nfautocare.id', password: 'mekanik123', role: 'Mekanik' },
+      { id: 'USR-01', nama: 'Admin Bengkel TG', email: 'admin@twelge.id', password: 'admin123', role: 'Admin' },
+      { id: 'USR-02', nama: 'Rizky Pratama (Kepala Mekanik)', email: 'mekanik@twelge.id', password: 'mekanik123', role: 'Mekanik' },
       { id: 'USR-03', nama: 'Budi Santoso', email: 'budi@gmail.com', password: 'user123', role: 'Pelanggan' }
     ],
     mekanik: [
@@ -103,7 +98,23 @@
     return prefix + String(seq).padStart(2, '0');
   }
 
-  global.NFStore = {
+  global.TGStore = {
+    login(email, password) {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const user = loadDB().users.find(
+        (item) => item.email.toLowerCase() === cleanEmail && item.password === password
+      );
+      if (!user) return null;
+      const session = {
+        id: user.id,
+        nama: user.nama,
+        email: user.email,
+        role: user.role,
+        loginAt: new Date().toISOString()
+      };
+      global.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      return session;
+    },
     resetDemo() {
       const seed = clone(DEFAULT_DATA);
       saveDB(seed);

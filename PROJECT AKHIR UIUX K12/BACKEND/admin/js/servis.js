@@ -1,5 +1,5 @@
 (function (global) {
-  const Admin = global.NFAdmin;
+  const Admin = global.TGAdmin;
   const H = Admin.helpers;
 
   function ensureOptionExists(selectEl, value, label, attrs) {
@@ -126,7 +126,7 @@
     if (body) {
       body.innerHTML = `
         <div class="text-center border-bottom pb-3 mb-3">
-          <h4 class="font-weight-bold mb-0">BENGKEL NF AUTOCARE</h4>
+          <h4 class="font-weight-bold mb-0">Twelve Garage</h4>
           <small class="text-muted">Jl. Lenteng Agung Raya No. 20, Jakarta Selatan</small>
         </div>
         <table class="table table-sm table-borderless mb-3">

@@ -1,9 +1,5 @@
-/**
- * NF AutoCare - AdminLTE Backend Entry Point
- * Mengatur autentikasi sesi, navigasi antar-view, event delegation aksi CRUD, dan inisialisasi modul.
- */
 (function (global) {
-  const Admin = global.NFAdmin;
+  const Admin = global.TGAdmin;
   const H = Admin.helpers;
 
   const VIEW_CONFIG = {
@@ -125,7 +121,7 @@
     if (!initSessionHeader(store)) return;
 
     global.addEventListener('storage', (event) => {
-      if (event.key === 'nf_autocare_db_v1' || event.key === null) {
+      if (event.key === 'tg_twelge_db_v1' || event.key === null) {
         renderAll();
       }
     });

@@ -1,9 +1,5 @@
-/**
- * NF AutoCare - Modul CRUD Pelanggan & Kendaraan
- * Mengelola daftar pelanggan, filter jenis kendaraan, dan modal tambah/edit pelanggan.
- */
 (function (global) {
-  const Admin = global.NFAdmin;
+  const Admin = global.TGAdmin;
   const H = Admin.helpers;
 
   function render() {

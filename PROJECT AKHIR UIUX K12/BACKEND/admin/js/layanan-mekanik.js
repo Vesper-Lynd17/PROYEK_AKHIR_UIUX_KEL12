@@ -1,9 +1,5 @@
-/**
- * NF AutoCare - Modul CRUD Paket Layanan & Daftar Mekanik
- * Mengelola dua tabel pada view Paket Layanan & Mekanik beserta modal masing-masing.
- */
 (function (global) {
-  const Admin = global.NFAdmin;
+  const Admin = global.TGAdmin;
   const H = Admin.helpers;
 
   function renderLayanan() {
