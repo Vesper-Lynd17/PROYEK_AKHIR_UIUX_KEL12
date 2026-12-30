@@ -1,9 +1,5 @@
-/**
- * NF AutoCare - Frontend Logic (Tailwind + DHTML)
- * Carousel, Service Catalog Filter, Multimedia Canvas Video Player, Booking Form & Tracking
- */
 document.addEventListener("DOMContentLoaded", () => {
-  const store = window.NFStore;
+  const store = window.TGStore;
   if (!store) return;
   const esc = store.escapeHtml;
 
@@ -295,7 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Keep the frontend in sync when the admin dashboard changes shared data in another tab.
   window.addEventListener("storage", (event) => {
-    if (event.key === "nf_autocare_db_v1" || event.key === null) {
+    if (event.key === "tg_twelge_db_v1" || event.key === null) {
       populateServiceDropdown(jenisSelect ? jenisSelect.value : "Mobil");
       renderServices();
       renderSparepartHighlight();
@@ -304,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    if (event.key === "nf_autocare_session_v1" || event.key === null) {
+    if (event.key === "tg_twelge_session_v1" || event.key === null) {
       renderAuthNavbar();
     }
   });
