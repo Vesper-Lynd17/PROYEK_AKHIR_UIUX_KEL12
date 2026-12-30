@@ -130,7 +130,7 @@
         harga: Math.max(0, Number(H.val('lyn-harga')) || 0),
         gambar: existing ? existing.gambar : defaultImage,
         populer: existing ? existing.populer : false,
-        deskripsi: H.val('lyn-deskripsi').trim() || 'Layanan perawatan kendaraan standar bengkel resmi NF AutoCare.'
+        deskripsi: H.val('lyn-deskripsi').trim() || 'Layanan perawatan kendaraan standar Twelve Garage.'
       });
 
       H.hideModal('modalLayanan');

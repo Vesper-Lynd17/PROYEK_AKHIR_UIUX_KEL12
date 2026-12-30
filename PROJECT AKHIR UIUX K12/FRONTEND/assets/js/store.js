@@ -1,15 +1,11 @@
-/**
- * NF AutoCare - Shared LocalStorage Data Store
- * Sistem Informasi Manajemen Bengkel Kendaraan (Kelompok 12)
- */
 (function (global) {
   const STORAGE_KEY = 'tg_twelge_db_v1';
   const SESSION_KEY = 'tg_twelge_session_v1';
 
   const DEFAULT_DATA = {
     users: [
-      { id: 'USR-01', nama: 'Admin Bengkel NF', email: 'admin@nfautocare.id', password: 'admin123', role: 'Admin' },
-      { id: 'USR-02', nama: 'Rizky Pratama (Kepala Mekanik)', email: 'mekanik@nfautocare.id', password: 'mekanik123', role: 'Mekanik' },
+      { id: 'USR-01', nama: 'Admin Bengkel Twelve Garage', email: 'admin@twelge.id', password: 'admin123', role: 'Admin' },
+      { id: 'USR-02', nama: 'Rizky Pratama (Kepala Mekanik)', email: 'mekanik@twelge.id', password: 'mekanik123', role: 'Mekanik' },
       { id: 'USR-03', nama: 'Budi Santoso', email: 'budi@gmail.com', password: 'user123', role: 'Pelanggan' }
     ],
     mekanik: [
@@ -309,7 +305,7 @@
     return candidate;
   }
 
-  const NFStore = {
+  const TGStore = {
     getAll() {
       return loadDB();
     },
@@ -479,5 +475,5 @@
     }
   };
 
-  global.NFStore = NFStore;
+  global.TGStore = TGStore;
 })(window);
