@@ -3,8 +3,8 @@
  * Sistem Informasi Manajemen Bengkel Kendaraan (Kelompok 12)
  */
 (function (global) {
-  const STORAGE_KEY = 'nf_autocare_db_v1';
-  const SESSION_KEY = 'nf_autocare_session_v1';
+  const STORAGE_KEY = 'tg_twelge_db_v1';
+  const SESSION_KEY = 'tg_twelge_session_v1';
 
   const DEFAULT_DATA = {
     users: [
