@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (s) => `
       <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
         <div class="relative bg-slate-100 h-48 overflow-hidden">
-          <img src="${esc(s.gambar)}" alt="${esc(s.nama)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <img src="${esc(s.gambar)}" alt="${esc(s.nama)}" onerror="this.onerror=null;this.src='FRONTEND/assets/img/hero-bengkel.jpg';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute top-3 left-3 flex gap-1.5">
             <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-900/85 text-white">${esc(s.jenisKendaraan)}</span>
             ${s.populer ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-500 text-white">Populer</span>' : ""}

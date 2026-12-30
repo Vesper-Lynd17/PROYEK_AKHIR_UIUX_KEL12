@@ -23,7 +23,7 @@
         jenisKendaraan: 'Mobil',
         estimasi: '45 Menit',
         harga: 385000,
-        gambar: 'FRONTEND/assets/img/download (6).jpg',
+        gambar: 'FRONTEND/assets/img/download-6.jpg',
         populer: true,
         deskripsi: 'Penggantian oli sintetis full synthetic 4L, filter oli original, pengecekan 20 titik fluida & tekanan ban.'
       },
@@ -35,7 +35,7 @@
         jenisKendaraan: 'Mobil',
         estimasi: '90 Menit',
         harga: 550000,
-        gambar: 'FRONTEND/assets/img/download (7).jpg',
+        gambar: 'FRONTEND/assets/img/download-7.jpg',
         populer: true,
         deskripsi: 'Pembersihan throttle body, injector cleaner, cek busi, kalibrasi ECU via OBD-II scanner, dan uji emisi.'
       },
@@ -201,12 +201,12 @@
   function normalizeDB(db) {
     if (!db || typeof db !== 'object') return clone(DEFAULT_DATA);
     if (Array.isArray(db.layanan)) {
+      const defaultImages = Object.fromEntries(
+        DEFAULT_DATA.layanan.map((layanan) => [layanan.id, layanan.gambar])
+      );
       db.layanan.forEach((l) => {
-        if (l && typeof l.gambar === 'string') {
-          l.gambar = l.gambar.trim();
-          if (l.gambar.startsWith('assets/img/')) {
-            l.gambar = 'FRONTEND/' + l.gambar;
-          }
+        if (l && defaultImages[l.id]) {
+          l.gambar = defaultImages[l.id];
         }
       });
     }
