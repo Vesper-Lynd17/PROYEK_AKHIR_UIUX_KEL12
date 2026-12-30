@@ -98,8 +98,7 @@
   <script src="BACKEND/admin/js/store-fallback.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const customerStore = window.NFStore;
-      const adminStore = window.TGStore;
+    const store = window.TGStore;
       const tabLogin = document.getElementById('tab-login');
       const tabRegister = document.getElementById('tab-register');
       const loginForm = document.getElementById('login-form');
@@ -114,11 +113,9 @@
       }
 
       if (
-        !customerStore ||
-        typeof customerStore.login !== 'function' ||
-        typeof customerStore.registerUser !== 'function' ||
-        !adminStore ||
-        typeof adminStore.login !== 'function'
+        !store ||
+        typeof store.login !== 'function' ||
+        typeof store.registerUser !== 'function'
       ) {
         showAlert('Fitur autentikasi gagal dimuat. Periksa koneksi file JavaScript lalu muat ulang halaman.', true);
         return;
@@ -149,18 +146,7 @@
       }
 
       function login(email, password) {
-        const staffSession = adminStore.login(email, password);
-        if (staffSession && (staffSession.role === 'Admin' || staffSession.role === 'Mekanik')) {
-          return staffSession;
-        }
-        if (staffSession) adminStore.logout();
-
-        const customerSession = customerStore.login(email, password);
-        if (customerSession && (customerSession.role === 'Admin' || customerSession.role === 'Mekanik')) {
-          customerStore.logout();
-          return null;
-        }
-        return customerSession;
+        return store.login(email, password);
       }
 
       loginForm.addEventListener('submit', (e) => {
@@ -178,7 +164,7 @@
 
       registerForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const res = customerStore.registerUser({
+        const res = store.registerUser({
           nama: document.getElementById('reg-nama').value,
           email: document.getElementById('reg-email').value,
           password: document.getElementById('reg-password').value
