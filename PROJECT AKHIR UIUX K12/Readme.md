@@ -45,26 +45,10 @@ PROJECT AKHIR UIUX K12/
     └── js/                 # Modul dashboard dan CRUD
 ```
  
-## Menjalankan secara lokal
- 
-1. Clone repositori:
-   ```bash
-   git clone https://github.com/Vesper-Lynd17/PROYEK_AKHIR_UIUX_KEL12.git
-   cd "PROYEK_AKHIR_UIUX_KEL12/PROJECT AKHIR UIUX K12"
-   ```
-2. Buka `index.html` dengan Live Server (VS Code) atau server statis lain.
-3. Jika mengubah kelas Tailwind, pasang dependensi lalu bangun ulang CSS (butuh Node.js):
-   ```bash
-   npm install
-   npm run dev
-   ```
- 
 ## Akun demo
  
 | Peran | Email | Password |
 |---|---|---|
-| Admin | admin@twelge.id | admin123 |
-| Mekanik | mekanik@twelge.id | mekanik123 |
 | Pelanggan | budi@gmail.com | user123 |
  
 Admin dan mekanik diarahkan ke dashboard. Pelanggan diarahkan ke halaman utama.
@@ -81,9 +65,9 @@ Proyek ini adalah prototipe untuk keperluan pembelajaran.
  
 | Nama | NIM | Peran |
 |---|---|---|
-| _isi nama_ | _isi NIM_ | _isi peran_ |
-| _isi nama_ | _isi NIM_ | _isi peran_ |
-| _isi nama_ | _isi NIM_ | _isi peran_ |
-| _isi nama_ | _isi NIM_ | _isi peran_ |
-| _isi nama_ | _isi NIM_ | _isi peran_ |
+| _Muhammad Rifqi Abdullah_ | _0110226099_ | _Frontend dan Mockup_ |
+| _Muhammad Yasir Fauzan_ | _0110226140_ | _Backend_ |
+| _Nasywah Rasyadah_ | _0110226167_ | _PPT dan LAPORAN_ |
+| _Nur Faijatul Anisa_ | _0110226045_ | _PPT dan LAPORAN_ |
+| _Naufal Henry Putra_ | _0110226020_ | _Deploy dan Wireframe_ |
  
