@@ -6,7 +6,7 @@ Sistem informasi bengkel kendaraan (mobil dan motor) untuk booking servis, pelac
  
 ## Fitur
  
-### Halaman pelanggan
+### Halaman pelangan
 - Beranda dengan carousel promo
 - Katalog paket layanan dan sparepart, dengan filter kendaraan dan pencarian
 - Form booking servis dengan estimasi biaya dan kode antrian
